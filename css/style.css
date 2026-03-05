@@ -1,0 +1,193 @@
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #000;
+  color: #fff;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 1.5rem;
+  color: white;
+}
+
+.navbar-transparent {
+  background-color: rgba(0, 0, 0, 0); 
+  backdrop-filter: blur(4px); 
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 3px solid rgba(255, 255, 255, 0.2);
+}
+
+.footer {
+    text-align: center;
+    padding: 2rem;
+    background-color: Black;
+    font-size: 0.9rem;
+    backdrop-filter: blur(4px); 
+    border-top: 3px solid rgba(255, 255, 255, 0.2);
+}
+
+.hero {
+  position: relative;
+  height: 100vh;
+  background-image: url('/RentaCar/img_portada/ram150.jpg');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-top: 80px; 
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  padding: 20px;
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.hero-content p {
+  font-size: 1.25rem;
+  color: #ccc;
+  margin-bottom: 30px;
+}
+
+.card {
+      background-color: #222;
+      border: none;
+      transition: transform 0.3s;
+    }
+    .card:hover {
+      transform: scale(1.05);
+    }
+    .card img {
+      object-fit: cover;
+      height: 180px;
+    }
+    .btn-drive {
+      background-color: white;
+      border: none;
+    }
+
+.form-wrapper {
+  min-height: 100vh;
+  display: flex;         
+  justify-content: center;     
+  align-items: center;          
+  background-image: url('/RentaCar/img_portada/ram150.jpg');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.form-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(6px);
+  z-index: 1;
+}
+
+
+.registro-form {
+  position: relative;
+  z-index: 2;
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 2.5rem;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  color: white;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+
+.registro-form h2 {
+  margin-bottom: 1rem;
+  font-weight: bold;
+
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.social-icons img {
+  width: 32px;
+  height: 32px;
+  filter: brightness(1.2);
+  transition: transform 0.3s;
+}
+
+.social-icons img:hover {
+  transform: scale(1.1);
+}
+
+.form-subtext {
+  font-size: 0.9rem;
+  color: #ccc;
+  margin-bottom: 1.5rem;
+}
+
+.registro-form input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #ccc;
+  color: white;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.registro-form input::placeholder {
+  color: #bbb;
+}
+
+.registro-form input:focus {
+  border-color: #57d68d;
+}
+
+.btn-registrarse {
+  background-color: white;
+  color: black;
+  border: none;
+  border-radius: 999px;
+  padding: 0.75rem 2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+  width: 100%;
+}
+
+.btn-registrarse:hover {
+  background-color: #57d68d;
+  color: white;
+}
+

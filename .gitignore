@@ -1,0 +1,18 @@
+# credenciales ejemplo
+php/db.php
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+.vs/
+
+# Logs de PHP
+*.log
+error_log
