@@ -1,21 +1,21 @@
-# 🚗 RentaCar — Sistema de Reservas de Vehículos
+# RentaCar — Sistema de Reservas de Vehículos
 
 Sistema web completo para la gestión de una empresa de alquiler de vehículos, desarrollado con **PHP 8** y **Oracle Database XE**, con arquitectura orientada a procedimientos almacenados.
 
-> 📌 Proyecto académico desarrollado para demostrar integración backend PHP–Oracle, manejo de sesiones por roles y consultas SQL avanzadas.
+> Proyecto académico desarrollado para demostrar integración backend PHP–Oracle, manejo de sesiones por roles y consultas SQL avanzadas.
 
 ---
 
-## ✨ Funcionalidades
+## Funcionalidades
 
-### 👤 Rol Cliente
+### Rol Cliente
 - Registro e inicio de sesión con sesión autenticada
 - Catálogo de vehículos disponibles con imágenes y precios
 - Creación de reservas con selección de fechas
 - Seguimiento del estado de reservas (Pendiente / Aprobada / Rechazada)
 - Historial completo de reservas
 
-### 🔧 Rol Administrador
+### Rol Administrador
 - CRUD completo de vehículos con carga de imágenes
 - Revisión y aprobación/rechazo de reservas pendientes
 - Gestión de clientes (edición y eliminación)
@@ -23,7 +23,7 @@ Sistema web completo para la gestión de una empresa de alquiler de vehículos, 
 
 ---
 
-## 🛠 Tecnologías utilizadas
+## Tecnologías utilizadas
 
 | Capa | Tecnología |
 |---|---|
@@ -35,7 +35,7 @@ Sistema web completo para la gestión de una empresa de alquiler de vehículos, 
 
 ---
 
-## 📂 Estructura del proyecto
+## Estructura del proyecto
 
 ```
 RentaCar/
@@ -71,7 +71,7 @@ RentaCar/
 
 ---
 
-## ⚙️ Instalación y configuración
+## Instalación y configuración
 
 ### Requisitos previos
 - PHP 8.x con extensión **OCI8** habilitada
@@ -160,13 +160,13 @@ CREATE TABLE TIPO_VEHICULO (
 
 ---
 
-## 🖥 Capturas de pantalla
+## Capturas de pantalla
 
 > *(Podés agregar aquí screenshots del catálogo, panel admin y formulario de reservas)*
 
 ---
 
-## 🔍 Aspectos técnicos destacados
+## Aspectos técnicos destacados
 
 - **Procedimientos almacenados Oracle** para inserción y eliminación de registros (`AGREGAR_VEHICULO`, `ELIMINAR_VEHICULO`, `AGREGAR_RESERVA`)
 - **Control de acceso por roles** mediante sesiones PHP (`cliente` / `administrador`)
@@ -176,12 +176,12 @@ CREATE TABLE TIPO_VEHICULO (
 
 ---
 
-## 👩‍💻 Autora
+## Autora
 
 **Melany Arias Guadamuz**
 
 ---
 
-## 📄 Licencia
+## Licencia
 
 Proyecto desarrollado con fines académicos.
