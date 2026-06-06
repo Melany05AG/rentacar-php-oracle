@@ -129,9 +129,9 @@ RentaCar/
     └── img_vehiculos/           # Imágenes de los vehículos
 ```
 
-## 👥 Autora
+## Autora
 - Melany Arias Guadamuz
 
-## 📄 Licencia
+## Licencia
 
 Este proyecto fue desarrollado con fines académicos.
