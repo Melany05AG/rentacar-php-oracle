@@ -1,8 +1,8 @@
-# 🚗 RentaCar — Sistema de Reservas de Vehículos
+# RentaCar — Sistema de Reservas de Vehículos
 
 Sistema web completo para la gestión de una empresa de alquiler de vehículos, desarrollado con PHP y Oracle Database.
 
-## 📋 Descripción
+## Descripción
 
 Plataforma con dos roles diferenciados:
 
@@ -18,19 +18,19 @@ Plataforma con dos roles diferenciados:
 - Gestión de clientes
 - Reportes del sistema
 
-## 🛠️ Tecnologías
+## Tecnologías
 
 - **Backend:** PHP 8, Oracle Database XE (OCI8)
 - **Frontend:** Bootstrap 5, HTML5, CSS3
 - **Base de datos:** Oracle con procedimientos almacenados
 
-## ⚙️ Requisitos
+## Requisitos
 
 - PHP 8.x con extensión OCI8
 - Oracle Database XE
 - Servidor web Apache (XAMPP recomendado)
 
-## 🚀 Instalación
+## Instalación
 
 ### 1. Clonar el repositorio
 
@@ -50,8 +50,6 @@ Luego abrí `php/db.php` y reemplazá con tus datos:
 ```php
 $conn = oci_connect('TU_USUARIO', 'TU_PASSWORD', 'localhost/XE');
 ```
-
-> ⚠️ **Nunca subas `db.php` con credenciales reales a GitHub.**
 
 ### 3. Crear el esquema en Oracle
 
@@ -97,7 +95,7 @@ CREATE TABLE RESERVA (
 # http://localhost/rentacar-php-oracle
 ```
 
-## 📁 Estructura del proyecto
+## Estructura del proyecto
 
 ```
 RentaCar/
@@ -110,8 +108,7 @@ RentaCar/
 │   └── style.css                # Estilos globales
 ├── img_portada/                 # Imágenes de la página principal
 └── php/
-    ├── db.example.php           # ✅ Plantilla de conexión (subir esto)
-    ├── db.php                   # ❌ Credenciales reales (NO subir)
+    ├── db.example.php           # Plantilla de conexión 
     ├── vehiculos.php            # CRUD de vehículos
     ├── clientes.php             # Gestión de clientes
     ├── reservas.php             # Gestión de reservas (cliente)
