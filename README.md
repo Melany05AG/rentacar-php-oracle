@@ -1,36 +1,82 @@
-# RentaCar — Sistema de Reservas de Vehículos
+# 🚗 RentaCar — Sistema de Reservas de Vehículos
 
-Sistema web completo para la gestión de una empresa de alquiler de vehículos, desarrollado con PHP y Oracle Database.
+Sistema web completo para la gestión de una empresa de alquiler de vehículos, desarrollado con **PHP 8** y **Oracle Database XE**, con arquitectura orientada a procedimientos almacenados.
 
-## Descripción
+> 📌 Proyecto académico desarrollado para demostrar integración backend PHP–Oracle, manejo de sesiones por roles y consultas SQL avanzadas.
 
-Plataforma con dos roles diferenciados:
+---
 
-**Cliente:**
-- Registro e inicio de sesión
-- Catálogo de vehículos disponibles con precios e imágenes
-- Creación y seguimiento de reservas
-- Historial de reservas
+## ✨ Funcionalidades
 
-**Administrador:**
-- Gestión completa de vehículos (CRUD) con subida de imágenes
+### 👤 Rol Cliente
+- Registro e inicio de sesión con sesión autenticada
+- Catálogo de vehículos disponibles con imágenes y precios
+- Creación de reservas con selección de fechas
+- Seguimiento del estado de reservas (Pendiente / Aprobada / Rechazada)
+- Historial completo de reservas
+
+### 🔧 Rol Administrador
+- CRUD completo de vehículos con carga de imágenes
 - Revisión y aprobación/rechazo de reservas pendientes
-- Gestión de clientes
-- Reportes del sistema
+- Gestión de clientes (edición y eliminación)
+- Reportes: vehículos más rentados, clientes frecuentes y reservas activas
 
-## Tecnologías
+---
 
-- **Backend:** PHP 8, Oracle Database XE (OCI8)
-- **Frontend:** Bootstrap 5, HTML5, CSS3
-- **Base de datos:** Oracle con procedimientos almacenados
+## 🛠 Tecnologías utilizadas
 
-## Requisitos
+| Capa | Tecnología |
+|---|---|
+| Backend | PHP 8 + OCI8 |
+| Base de datos | Oracle Database XE |
+| Lógica de negocio | Procedimientos almacenados Oracle |
+| Frontend | Bootstrap 5, HTML5, CSS3 |
+| Servidor | Apache (XAMPP) |
 
-- PHP 8.x con extensión OCI8
+---
+
+## 📂 Estructura del proyecto
+
+```
+RentaCar/
+├── index.php                    # Catálogo público de vehículos
+├── login.php                    # Inicio de sesión
+├── registro.php                 # Registro de nuevos clientes
+├── admin.php                    # Panel del administrador
+├── cliente.php                  # Panel del cliente
+├── css/
+│   └── style.css                # Estilos globales
+├── img_portada/                 # Imágenes de portada
+└── php/
+    ├── db.example.php           # Plantilla de conexión (sin credenciales)
+    ├── vehiculos.php            # CRUD de vehículos
+    ├── clientes.php             # Gestión de clientes
+    ├── reservas.php             # Reservas del cliente
+    ├── reservasPendientes.php   # Aprobación de reservas (admin)
+    ├── historialReservas.php    # Historial del cliente
+    ├── reportes.php             # Reportes del sistema
+    ├── procesarReserva.php      # Lógica de creación de reservas
+    ├── procesarEstado.php       # Cambio de estado de reservas
+    ├── editarVehiculo.php       # Formulario edición vehículo
+    ├── editarCliente.php        # Formulario edición cliente
+    ├── actualizarVehiculo.php   # Actualización en DB
+    ├── actualizarCliente.php    # Actualización en DB
+    ├── eliminarCliente.php      # Eliminación de cliente
+    ├── login.php                # Autenticación
+    ├── logout.php               # Cierre de sesión
+    ├── registroAdministrador.php
+    ├── registroCliente.php
+    └── img_vehiculos/           # Imágenes de vehículos
+```
+
+---
+
+## ⚙️ Instalación y configuración
+
+### Requisitos previos
+- PHP 8.x con extensión **OCI8** habilitada
 - Oracle Database XE
-- Servidor web Apache (XAMPP recomendado)
-
-## Instalación
+- Apache (se recomienda XAMPP)
 
 ### 1. Clonar el repositorio
 
@@ -41,11 +87,13 @@ cd rentacar-php-oracle
 
 ### 2. Configurar la conexión a la base de datos
 
-Copiá el archivo de ejemplo y editá tus credenciales:
+Copiar el archivo de ejemplo y agregar las credenciales:
 
 ```bash
+cp php/db.example.php php/db.php
+```
 
-Luego abrí `php/db.php` y reemplazá con tus datos:
+Editar `php/db.php`:
 
 ```php
 $conn = oci_connect('TU_USUARIO', 'TU_PASSWORD', 'localhost/XE');
@@ -53,7 +101,7 @@ $conn = oci_connect('TU_USUARIO', 'TU_PASSWORD', 'localhost/XE');
 
 ### 3. Crear el esquema en Oracle
 
-Ejecutá el siguiente SQL en tu instancia de Oracle XE:
+Ejecutar en Oracle SQL Developer o SQL*Plus:
 
 ```sql
 -- Tabla de vehículos
@@ -67,71 +115,73 @@ CREATE TABLE VEHICULO (
     IMAGEN        VARCHAR2(200)
 );
 
--- Tabla de clientes
-CREATE TABLE CLIENTE (
-    ID_CLIENTE  NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    NOMBRE      VARCHAR2(100) NOT NULL,
-    CORREO      VARCHAR2(150) NOT NULL UNIQUE,
-    TELEFONO    VARCHAR2(20),
-    PASSWORD    VARCHAR2(255) NOT NULL
+-- Tabla de clientes / usuarios
+CREATE TABLE USUARIO (
+    ID_USUARIO      NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    NOMBRE_COMPLETO VARCHAR2(100) NOT NULL,
+    CORREO          VARCHAR2(150) NOT NULL UNIQUE,
+    TELEFONO        VARCHAR2(20),
+    PASSWORD        VARCHAR2(255) NOT NULL,
+    ROL             VARCHAR2(20)  DEFAULT 'cliente'
 );
 
 -- Tabla de reservas
 CREATE TABLE RESERVA (
     ID_RESERVA    NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    ID_CLIENTE    NUMBER        NOT NULL REFERENCES CLIENTE(ID_CLIENTE),
+    ID_USUARIO    NUMBER        NOT NULL REFERENCES USUARIO(ID_USUARIO),
     ID_VEHICULO   NUMBER        NOT NULL REFERENCES VEHICULO(ID_VEHICULO),
+    FECHA_RESERVA DATE          DEFAULT SYSDATE,
     FECHA_INICIO  DATE          NOT NULL,
     FECHA_FIN     DATE          NOT NULL,
-    ESTADO        VARCHAR2(20)  DEFAULT 'PENDIENTE'
+    ID_ESTADO     NUMBER        DEFAULT 2
+);
+
+-- Tabla de estados
+CREATE TABLE ESTADO_RESERVA (
+    ID_ESTADO   NUMBER PRIMARY KEY,
+    DESCRIPCION VARCHAR2(50)
+);
+INSERT INTO ESTADO_RESERVA VALUES (1, 'Aprobada');
+INSERT INTO ESTADO_RESERVA VALUES (2, 'Pendiente');
+INSERT INTO ESTADO_RESERVA VALUES (3, 'Rechazada');
+
+-- Tabla de tipos de vehículo
+CREATE TABLE TIPO_VEHICULO (
+    ID_TIPO     NUMBER PRIMARY KEY,
+    DESCRIPCION VARCHAR2(50)
 );
 ```
 
 ### 4. Iniciar el servidor
 
-```bash
-# Con XAMPP: iniciar Apache y asegurarse de que Oracle XE está corriendo
-# Luego abrir en el navegador:
-# http://localhost/rentacar-php-oracle
-```
+1. Iniciar **Apache** y verificar que **Oracle XE** esté corriendo
+2. Colocar el proyecto en la carpeta `htdocs` de XAMPP
+3. Abrir en el navegador: `http://localhost/rentacar-php-oracle`
 
-## Estructura del proyecto
+---
 
-```
-RentaCar/
-├── index.php                    # Página principal / catálogo público
-├── login.php                    # Inicio de sesión
-├── registro.php                 # Registro de nuevos clientes
-├── admin.php                    # Panel del administrador
-├── cliente.php                  # Panel del cliente
-├── css/
-│   └── style.css                # Estilos globales
-├── img_portada/                 # Imágenes de la página principal
-└── php/
-    ├── db.example.php           # Plantilla de conexión 
-    ├── vehiculos.php            # CRUD de vehículos
-    ├── clientes.php             # Gestión de clientes
-    ├── reservas.php             # Gestión de reservas (cliente)
-    ├── reservasPendientes.php   # Aprobación de reservas (admin)
-    ├── historialReservas.php    # Historial completo
-    ├── reportes.php             # Reportes del sistema
-    ├── login.php                # Lógica de autenticación
-    ├── logout.php               # Cierre de sesión
-    ├── procesarReserva.php      # Procesamiento de reservas
-    ├── procesarEstado.php       # Cambio de estado de reservas
-    ├── editarVehiculo.php       # Edición de vehículos
-    ├── editarCliente.php        # Edición de clientes
-    ├── actualizarVehiculo.php   # Actualización de vehículos
-    ├── actualizarCliente.php    # Actualización de clientes
-    ├── eliminarCliente.php      # Eliminación de clientes
-    ├── registroAdministrador.php
-    ├── registroCliente.php
-    └── img_vehiculos/           # Imágenes de los vehículos
-```
+## 🖥 Capturas de pantalla
 
-## Autora
-- Melany Arias Guadamuz
+> *(Podés agregar aquí screenshots del catálogo, panel admin y formulario de reservas)*
 
-## Licencia
+---
 
-Este proyecto fue desarrollado con fines académicos.
+## 🔍 Aspectos técnicos destacados
+
+- **Procedimientos almacenados Oracle** para inserción y eliminación de registros (`AGREGAR_VEHICULO`, `ELIMINAR_VEHICULO`, `AGREGAR_RESERVA`)
+- **Control de acceso por roles** mediante sesiones PHP (`cliente` / `administrador`)
+- **Consultas SQL avanzadas** con `JOIN` múltiples, `GROUP BY`, `ORDER BY`, `FETCH FIRST N ROWS`
+- **Subida de imágenes** desde el panel admin con manejo de archivos PHP
+- **Arquitectura separada** entre lógica de negocio (`/php`) y vistas principales
+
+---
+
+## 👩‍💻 Autora
+
+**Melany Arias Guadamuz**
+
+---
+
+## 📄 Licencia
+
+Proyecto desarrollado con fines académicos.
